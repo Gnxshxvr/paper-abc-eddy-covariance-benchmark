@@ -8,10 +8,27 @@ This repository contains the final submission package, LaTeX sources, compiled P
 
 The study benchmarks 18 classical, statistical, and deep-learning imputation methods across 7 AmeriFlux eddy-covariance towers under random MCAR masking (`S1`) versus structured sensor outages (`S2`–`S4`) using SHA-256 hash-verified test masks (`MaskVault`).
 
+## Pipeline Flowchart
+
+```mermaid
+flowchart TD
+    A["7 AmeriFlux BASE-BADM ZIPs (30-min, 7 Meteorological Drivers)"] --> B["In-Memory QC & Chronological Split (70% Train / 10% Val / 20% Test)"]
+    B --> C["Train-Only Z-Score Scaler & Seasonal Climatology Fit"]
+    C --> D["336-Step (7-Day) Windowing + MaskVault SHA-256 Frozen Masks (S1-S4)"]
+    D --> E1["Panel A: Forward-Causal (LOCF, Climatology, GRU-D, GRUI-GAN, ODA-GAIN A0-A4)"]
+    D --> E2["Panel B: Retrospective / Lookahead (Linear, Spline, kNN, MICE, MDS, BRITS, CWGAIN-GP, SAITS*, CSDI*)"]
+    E1 --> F["Evaluation on Masked Cells Only (Dimensionless Macro-NRMSE)"]
+    E2 --> F
+    F --> G1["Claim A: Rank Divergence (S1 vs S2-S4)"]
+    F --> G2["Claim B: Ablation & 7-Site Bootstrap (A0 -> A1 -> A4)"]
+    F --> G3["Claim C: Decision Guide & Val-Tuned Blend"]
+```
+
 ## Repository Contents
 - `main.pdf` / `main.tex` — Named 12-page IEEEtran manuscript
 - `main_anonymous.pdf` / `main_anonymous.tex` — Double-blind anonymized manuscript
 - `submission_package.zip` — Self-contained submission archive
+- `src/` & `experiments/` — Core pipeline, models, baselines, masking (`MaskVault`), and experiment scripts
 - `tables/` — 11 LaTeX tables (`tab01`–`tab10`, `tabA1`)
 - `figures/` & `figures_src/` — 7 vector PDF figures (`F1`–`F7`) and Python plotting scripts
 - `data/` & `results_provenance.csv` — Derived CSVs and full number-to-source provenance

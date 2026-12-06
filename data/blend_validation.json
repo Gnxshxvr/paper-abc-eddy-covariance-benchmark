@@ -1,0 +1,26 @@
+{
+  "S1": {
+    "best_w": 1.0,
+    "val_nrmse_blend": 0.3950266666666667,
+    "best_thresh_h": 6.0,
+    "val_nrmse_thresh": 0.3950266666666667
+  },
+  "S2": {
+    "best_w": 0.25,
+    "val_nrmse_blend": 0.5489200000000001,
+    "best_thresh_h": 0.0,
+    "val_nrmse_thresh": 0.60518
+  },
+  "S3": {
+    "best_w": 0.3,
+    "val_nrmse_blend": 0.5574333333333333,
+    "best_thresh_h": 168.0,
+    "val_nrmse_thresh": 0.6124133333333333
+  },
+  "S4": {
+    "best_w": 0.25,
+    "val_nrmse_blend": 0.5482266666666666,
+    "best_thresh_h": 2.0,
+    "val_nrmse_thresh": 0.6200266666666666
+  }
+}

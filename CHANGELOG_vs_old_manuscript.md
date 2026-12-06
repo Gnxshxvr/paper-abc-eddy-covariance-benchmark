@@ -1,0 +1,12 @@
+# Changelog vs. Previous Manuscripts
+
+1. **Title & Core Framing:** Shifted from a method-promotion paper (*ODA-GAIN*) to a benchmark, design-principle, and practitioner-guidance paper (*"Beyond Random Masks: A Hash-Verified Benchmark..."*). ODA-GAIN is framed strictly as a controlled ablation reference rather than a state-of-the-art winner.
+2. **Honest Performance Hierarchy:** Explicitly leads with rank reversal ($\tau = 0.0065$ between S1 and S2), states clearly that Climatology outperforms every strictly forward-causal learned model on S2--S4, BRITS leads learned models on S1--S3, MDS leads on S4 (with 3.82% S2 unresolved cells), and linear/LOCF win on S1.
+3. **Null Outage-Feature Result Highlighted:** Directly reports that outage run-length $\hat{\mathbf{r}}$ and co-missingness depth $\hat{c}$ (`A2`–`A4`) add zero improvement over plain causal GRU + harmonics (`A1`) at both 50 and 15 epochs, tying all gains over static GAIN (`A0-BCE`) to $\boldsymbol{\tau}$ and the GRU backbone.
+4. **7-Site Inference ($S=7$) Added:** Added all 7 AmeriFlux towers for `A4`, `A0-BCE`, `Climatology`, `LOCF`, `Linear`, `kNN`, `MICE` with site-clustered bootstrap contrasts (`S=7` and `S=5` excluding small-$n$ `US-ARM`/`US-ICs`), replacing reliance on 3-cluster `p < 0.0001` headlines.
+5. **Single Sign Convention Enforced:** Removed conflicting signs across tables; every contrast uses `Reference - Candidate` so positive always indicates Candidate has lower error.
+6. **Validation-Tuned Decision Guide & Blend Added:** Added practitioner decision table (gap length $\times$ information access) and leak-free validation-tuned blend with window-level paired bootstrap CIs.
+7. **LOSO Conclusion Corrected:** Replaced overbroad transfer failure wording with exact per-site truth (LOSO beats in-site at 3/7 sites, loses at 4/7; raw $R^2$ instability on $n=4,5$; critic divergence disclosure).
+8. **Duplicate Duration Rows Removed & Units Isolated:** Removed duplicate `gt_72h`/`ge_168h` rows in S2/S3 and `2_to_72h`/`24_to_72h` in S3; moved mixed-unit RMSE/MAE and raw $R^2$ strictly to Supplementary Table A1.
+9. **Fresh Prose & Reduced Repetition:** All text authored from scratch (verified via `check_overlap.py` 8-gram overlap check); key numbers stated once in prose and placed in tables.
+10. **Efficiency Claims:** Re-timed on GPU with `torch.cuda.synchronize()` (50 warm-up, 500 timed runs); dropped unverified `0.054 ms/window` single-window claim.

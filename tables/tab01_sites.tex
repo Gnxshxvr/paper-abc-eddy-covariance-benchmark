@@ -1,0 +1,19 @@
+\begin{table*}[!t]
+\centering
+\caption{AmeriFlux half-hourly tower sites used in this benchmark. Valid (\%) indicates the fraction of timestamps with all seven meteorological targets physically valid after quality control. Note that \texttt{US-ARM} ($n_{\text{test}}=4$) and \texttt{US-ICs} ($n_{\text{test}}=5$) yield small contiguous 7-day test window sets in the chronological 20\% holdout.}
+\label{tab:sites}
+\footnotesize
+\resizebox{\textwidth}{!}{\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} lllcrrr}
+\toprule
+Site & Biome & Climate & Role & Period & Total Steps & Valid (\%) / $n_{\text{test}}$ \\
+\midrule
+\texttt{CA-LP1} & Lodgepole Pine & Cont. Montane & Tier-1 & 2007--2025 & 333,120 & 79.63\% / 122 \\
+\texttt{US-Me6} & Young Pine Burn & Semi-Arid Cont. & Tier-1 & 2010--2026 & 289,605 & 78.40\% / 90 \\
+\texttt{US-UMB} & Deciduous Broadleaf & Humid Cont. & Tier-1 & 2000--2026 & 462,576 & 47.59\% / 40 \\
+\texttt{US-ARM} & Cropland & Subtropical Cont. & 7-Site / LOSO & 2003--2026 & 403,284 & 38.41\% / 4 \\
+\texttt{US-GLE} & Subalpine Forest & High-Elev. Montane & 7-Site / LOSO & 1999--2025 & 473,376 & 37.82\% / 102 \\
+\texttt{US-ICs} & Wet Sedge Tundra & Arctic Tundra & 7-Site / LOSO & 2007--2025 & 333,119 & 27.89\% / 5 \\
+\texttt{US-NR1} & Subalpine Forest & Cold Montane & 7-Site / LOSO & 1998--2025 & 490,896 & 26.63\% / 51 \\
+\bottomrule
+\end{tabular*}}
+\end{table*}

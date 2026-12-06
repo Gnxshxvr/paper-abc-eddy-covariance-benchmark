@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\centering
+\caption{Leave-One-Site-Out (LOSO) zero-shot vs. in-site trained ODA-GAIN A4 on Scenario S4 ($n=5$ seeds per site; positive $\text{In-Site} - \text{LOSO}$ indicates zero-shot LOSO has lower error). Small-$n$ sites marked with *.}
+\label{tab:loso}
+\scriptsize
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrccc}
+\toprule
+Held-Out Site & $n_{\text{test}}$ & Zero-Shot LOSO & In-Site A4 & In-Site $-$ LOSO \\
+\midrule
+\texttt{CA-LP1} & 122 & 0.6592 $\pm$ 0.0331 & 0.7901 $\pm$ 0.0384 & +0.1309 \\
+\texttt{US-Me6} & 90 & 0.7433 $\pm$ 0.0396 & 0.6280 $\pm$ 0.0711 & -0.1153 \\
+\texttt{US-UMB} & 40 & 0.5591 $\pm$ 0.0147 & 0.6174 $\pm$ 0.0158 & +0.0583 \\
+\texttt{US-ARM}* & 4 & 0.8023 $\pm$ 0.0708 & 0.7736 $\pm$ 0.1366 & -0.0288 \\
+\texttt{US-GLE} & 102 & 0.8223 $\pm$ 0.0340 & 0.9118 $\pm$ 0.0271 & +0.0895 \\
+\texttt{US-ICs}* & 5 & 1.2329 $\pm$ 0.2659 & 0.4595 $\pm$ 0.1833 & -0.7733 \\
+\texttt{US-NR1} & 51 & 0.7877 $\pm$ 0.0738 & 0.6909 $\pm$ 0.0489 & -0.0968 \\
+\bottomrule
+\end{tabular}}
+\end{table}

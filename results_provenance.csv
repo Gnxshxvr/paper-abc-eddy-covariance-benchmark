@@ -1,0 +1,369 @@
+location,metric,value,source_file,script_or_key
+Table 2 / Fig 2,BRITS S1 mean±sd,0.1896 ± 0.0241,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,BRITS S2 mean±sd,0.5827 ± 0.1429,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,BRITS S3 mean±sd,0.5563 ± 0.1102,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,BRITS S4 mean±sd,0.5444 ± 0.0605,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CSDI S1 mean±sd,0.7855 ± 0.1204,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CSDI S2 mean±sd,0.8078 ± 0.1560,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CSDI S3 mean±sd,0.7827 ± 0.1155,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CSDI S4 mean±sd,0.8211 ± 0.1052,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CWGAIN-GP S1 mean±sd,0.4251 ± 0.0186,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CWGAIN-GP S2 mean±sd,0.6731 ± 0.1547,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CWGAIN-GP S3 mean±sd,0.6511 ± 0.1111,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,CWGAIN-GP S4 mean±sd,0.6438 ± 0.0672,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Climatology S1 mean±sd,0.6166 ± 0.0848,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Climatology S2 mean±sd,0.5885 ± 0.1355,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Climatology S3 mean±sd,0.5876 ± 0.0983,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Climatology S4 mean±sd,0.6172 ± 0.0917,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRU-D S1 mean±sd,0.2457 ± 0.0347,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRU-D S2 mean±sd,0.6933 ± 0.1532,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRU-D S3 mean±sd,0.6649 ± 0.1074,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRU-D S4 mean±sd,0.6539 ± 0.0664,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRUI-GAN S1 mean±sd,0.3064 ± 0.0588,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRUI-GAN S2 mean±sd,0.6700 ± 0.1484,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRUI-GAN S3 mean±sd,0.6452 ± 0.1106,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,GRUI-GAN S4 mean±sd,0.6498 ± 0.0629,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,LOCF S1 mean±sd,0.2436 ± 0.0420,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,LOCF S2 mean±sd,0.9257 ± 0.1405,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,LOCF S3 mean±sd,0.8690 ± 0.0989,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,LOCF S4 mean±sd,0.7671 ± 0.1656,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Linear S1 mean±sd,0.1569 ± 0.0267,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Linear S2 mean±sd,0.8859 ± 0.1328,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Linear S3 mean±sd,0.8584 ± 0.0945,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Linear S4 mean±sd,0.6583 ± 0.1343,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MDS S1 mean±sd,0.4761 ± 0.0373,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MDS S2 mean±sd,0.6507 ± 0.0457,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MDS S3 mean±sd,0.5905 ± 0.0763,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MDS S4 mean±sd,0.5329 ± 0.0526,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MICE S1 mean±sd,0.5587 ± 0.1708,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MICE S2 mean±sd,0.8381 ± 0.1488,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MICE S3 mean±sd,0.7900 ± 0.0908,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,MICE S4 mean±sd,0.5392 ± 0.0475,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Median S1 mean±sd,0.9564 ± 0.1101,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Median S2 mean±sd,0.9831 ± 0.1376,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Median S3 mean±sd,0.9586 ± 0.0915,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Median S4 mean±sd,0.9411 ± 0.1175,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-BCE S1 mean±sd,0.7163 ± 0.0965,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-BCE S2 mean±sd,0.6827 ± 0.1579,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-BCE S3 mean±sd,0.6738 ± 0.1230,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-BCE S4 mean±sd,0.7319 ± 0.0897,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-WGAN S1 mean±sd,0.7186 ± 0.0970,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-WGAN S2 mean±sd,0.6817 ± 0.1583,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-WGAN S3 mean±sd,0.6753 ± 0.1224,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0+tau-WGAN S4 mean±sd,0.7288 ± 0.0906,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-BCE S1 mean±sd,0.7765 ± 0.0983,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-BCE S2 mean±sd,0.7467 ± 0.1644,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-BCE S3 mean±sd,0.7292 ± 0.1310,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-BCE S4 mean±sd,0.7875 ± 0.0924,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-WGAN S1 mean±sd,0.7794 ± 0.0971,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-WGAN S2 mean±sd,0.7460 ± 0.1647,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-WGAN S3 mean±sd,0.7297 ± 0.1310,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A0-WGAN S4 mean±sd,0.7859 ± 0.0931,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A1 S1 mean±sd,0.4399 ± 0.0229,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A1 S2 mean±sd,0.6531 ± 0.1585,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A1 S3 mean±sd,0.6382 ± 0.1218,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A1 S4 mean±sd,0.6777 ± 0.0892,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A2 S1 mean±sd,0.4377 ± 0.0235,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A2 S2 mean±sd,0.6513 ± 0.1599,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A2 S3 mean±sd,0.6405 ± 0.1257,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A2 S4 mean±sd,0.6799 ± 0.0961,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A3 S1 mean±sd,0.4382 ± 0.0230,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A3 S2 mean±sd,0.6517 ± 0.1608,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A3 S3 mean±sd,0.6360 ± 0.1245,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A3 S4 mean±sd,0.6837 ± 0.0901,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A4 S1 mean±sd,0.4397 ± 0.0205,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A4 S2 mean±sd,0.6540 ± 0.1588,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A4 S3 mean±sd,0.6378 ± 0.1231,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,ODA-GAIN A4 S4 mean±sd,0.6785 ± 0.0929,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,SAITS S1 mean±sd,0.6899 ± 0.0604,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,SAITS S2 mean±sd,0.7965 ± 0.1583,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,SAITS S3 mean±sd,0.7626 ± 0.1250,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,SAITS S4 mean±sd,0.7420 ± 0.0883,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Spline S1 mean±sd,0.1817 ± 0.0384,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Spline S2 mean±sd,23.5008 ± 5.9097,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Spline S3 mean±sd,19.2935 ± 4.9047,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,Spline S4 mean±sd,3.6341 ± 2.2717,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,kNN S1 mean±sd,0.5963 ± 0.0522,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,kNN S2 mean±sd,0.8554 ± 0.1464,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,kNN S3 mean±sd,0.8046 ± 0.0953,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 2 / Fig 2,kNN S4 mean±sd,0.5867 ± 0.0449,paper_ABC/data/benchmark_tier1.csv,paper_ABC/compute_all.py -> benchmark_tier1
+Table 3 / Fig 1 / Abstract,Pooled S1_vs_S2 tau (p) / rho (p),0.0065 (1.0000) / 0.0402 (0.8740),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,Pooled S1_vs_S3 tau (p) / rho (p),0.0327 (0.8814) / 0.0444 (0.8612),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,Pooled S1_vs_S4 tau (p) / rho (p),0.2026 (0.2599) / 0.2549 (0.3073),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,CA-LP1 S1_vs_S2 tau (p) / rho (p),0.0458 (0.8228) / 0.0568 (0.8230),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,CA-LP1 S1_vs_S3 tau (p) / rho (p),0.1242 (0.5009) / 0.0939 (0.7109),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,CA-LP1 S1_vs_S4 tau (p) / rho (p),0.3725 (0.0324) / 0.4076 (0.0931),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,US-Me6 S1_vs_S2 tau (p) / rho (p),0.1242 (0.5009) / 0.1620 (0.5207),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,US-Me6 S1_vs_S3 tau (p) / rho (p),0.1111 (0.5498) / 0.1311 (0.6042),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,US-Me6 S1_vs_S4 tau (p) / rho (p),0.0458 (0.8228) / 0.0815 (0.7478),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,US-UMB S1_vs_S2 tau (p) / rho (p),0.0588 (0.7652) / 0.0650 (0.7977),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,US-UMB S1_vs_S3 tau (p) / rho (p),0.1111 (0.5498) / 0.0836 (0.7416),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 3 / Fig 1 / Abstract,US-UMB S1_vs_S4 tau (p) / rho (p),0.2026 (0.2599) / 0.2549 (0.3073),paper_ABC/data/rank_correlations.csv,"paper_ABC/compute_all.py -> scipy.stats.kendalltau, spearmanr"
+Table 4 / Fig 3,A0-BCE 50ep S1 mean,0.7765,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-BCE 15ep S1 mean,0.8006,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-BCE 50ep S2 mean,0.7467,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-BCE 15ep S2 mean,0.7852,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-BCE 50ep S3 mean,0.7292,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-BCE 15ep S3 mean,0.7764,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-BCE 50ep S4 mean,0.7875,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-BCE 15ep S4 mean,0.8024,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-WGAN 50ep S1 mean,0.7794,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-WGAN 15ep S1 mean,0.8025,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-WGAN 50ep S2 mean,0.7460,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-WGAN 15ep S2 mean,0.7864,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-WGAN 50ep S3 mean,0.7297,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-WGAN 15ep S3 mean,0.7775,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0-WGAN 50ep S4 mean,0.7859,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0-WGAN 15ep S4 mean,0.8019,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-BCE 50ep S1 mean,0.7163,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-BCE 15ep S1 mean,0.7539,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-BCE 50ep S2 mean,0.6827,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-BCE 15ep S2 mean,0.7362,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-BCE 50ep S3 mean,0.6738,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-BCE 15ep S3 mean,0.7346,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-BCE 50ep S4 mean,0.7319,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-BCE 15ep S4 mean,0.7624,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-WGAN 50ep S1 mean,0.7186,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-WGAN 15ep S1 mean,0.7562,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-WGAN 50ep S2 mean,0.6817,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-WGAN 15ep S2 mean,0.7372,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-WGAN 50ep S3 mean,0.6753,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-WGAN 15ep S3 mean,0.7365,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A0+tau-WGAN 50ep S4 mean,0.7288,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A0+tau-WGAN 15ep S4 mean,0.7596,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A1 50ep S1 mean,0.4399,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A1 15ep S1 mean,0.5354,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A1 50ep S2 mean,0.6531,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A1 15ep S2 mean,0.7110,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A1 50ep S3 mean,0.6382,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A1 15ep S3 mean,0.6942,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A1 50ep S4 mean,0.6777,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A1 15ep S4 mean,0.7094,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A2 50ep S1 mean,0.4377,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A2 15ep S1 mean,0.5410,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A2 50ep S2 mean,0.6513,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A2 15ep S2 mean,0.7066,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A2 50ep S3 mean,0.6405,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A2 15ep S3 mean,0.7012,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A2 50ep S4 mean,0.6799,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A2 15ep S4 mean,0.7097,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A3 50ep S1 mean,0.4382,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A3 15ep S1 mean,0.5393,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A3 50ep S2 mean,0.6517,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A3 15ep S2 mean,0.7100,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A3 50ep S3 mean,0.6360,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A3 15ep S3 mean,0.6959,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A3 50ep S4 mean,0.6837,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A3 15ep S4 mean,0.7107,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A4 50ep S1 mean,0.4397,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A4 15ep S1 mean,0.5429,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A4 50ep S2 mean,0.6540,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A4 15ep S2 mean,0.7107,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A4 50ep S3 mean,0.6378,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A4 15ep S3 mean,0.7013,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4 / Fig 3,A4 50ep S4 mean,0.6785,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 4,A4 15ep S4 mean,0.7118,paper_ABC/data/ablation_50_15.csv,compute_all.py
+Table 5 / Fig 4,S1 P ODA-GAIN A4,0.5951,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 P ODA-GAIN A1,0.5944,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 P Climatology,0.6527,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 P BRITS,0.4872,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 P MDS,0.6528,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 RH ODA-GAIN A4,0.4337,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 RH ODA-GAIN A1,0.4320,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 RH Climatology,0.7155,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 RH BRITS,0.1161,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 RH MDS,0.5539,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SWC ODA-GAIN A4,0.3289,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SWC ODA-GAIN A1,0.3305,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SWC Climatology,0.7433,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SWC BRITS,0.0495,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SWC MDS,0.1720,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SW_IN ODA-GAIN A4,0.4662,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SW_IN ODA-GAIN A1,0.4688,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SW_IN Climatology,0.4106,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SW_IN BRITS,0.1965,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 SW_IN MDS,0.6278,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TA ODA-GAIN A4,0.3901,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TA ODA-GAIN A1,0.3855,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TA Climatology,0.5545,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TA BRITS,0.0738,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TA MDS,0.3746,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TS ODA-GAIN A4,0.2694,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TS ODA-GAIN A1,0.2698,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TS Climatology,0.3034,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TS BRITS,0.0665,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 TS MDS,0.1309,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 WS ODA-GAIN A4,0.5943,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 WS ODA-GAIN A1,0.5983,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 WS Climatology,0.9361,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 WS BRITS,0.3379,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S1 WS MDS,0.8209,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 P ODA-GAIN A4,0.3835,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 P ODA-GAIN A1,0.3841,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 P Climatology,0.3924,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 P BRITS,0.3835,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 P MDS,0.5934,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 RH ODA-GAIN A4,0.7208,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 RH ODA-GAIN A1,0.7294,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 RH Climatology,0.7133,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 RH BRITS,0.6443,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 RH MDS,0.7846,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SWC ODA-GAIN A4,0.6459,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SWC ODA-GAIN A1,0.6435,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SWC Climatology,0.7788,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SWC BRITS,0.6391,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SWC MDS,0.2670,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SW_IN ODA-GAIN A4,0.6937,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SW_IN ODA-GAIN A1,0.7010,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SW_IN Climatology,0.4007,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SW_IN BRITS,0.6075,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 SW_IN MDS,0.7845,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TA ODA-GAIN A4,0.7067,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TA ODA-GAIN A1,0.7213,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TA Climatology,0.6372,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TA BRITS,0.5816,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TA MDS,0.5859,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TS ODA-GAIN A4,0.4955,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TS ODA-GAIN A1,0.4628,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TS Climatology,0.2623,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TS BRITS,0.3496,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 TS MDS,0.3358,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 WS ODA-GAIN A4,0.9318,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 WS ODA-GAIN A1,0.9300,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 WS Climatology,0.9348,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 WS BRITS,0.8737,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S2 WS MDS,1.2035,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 P ODA-GAIN A4,0.4192,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 P ODA-GAIN A1,0.4164,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 P Climatology,0.4215,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 P BRITS,0.4199,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 P MDS,0.5263,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 RH ODA-GAIN A4,0.7564,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 RH ODA-GAIN A1,0.7771,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 RH Climatology,0.7776,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 RH BRITS,0.7047,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 RH MDS,0.7381,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SWC ODA-GAIN A4,0.5777,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SWC ODA-GAIN A1,0.5784,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SWC Climatology,0.6436,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SWC BRITS,0.4213,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SWC MDS,0.2857,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SW_IN ODA-GAIN A4,0.7355,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SW_IN ODA-GAIN A1,0.7337,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SW_IN Climatology,0.4229,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SW_IN BRITS,0.6520,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 SW_IN MDS,0.8310,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TA ODA-GAIN A4,0.5979,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TA ODA-GAIN A1,0.5934,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TA Climatology,0.5977,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TA BRITS,0.4408,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TA MDS,0.5180,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TS ODA-GAIN A4,0.4588,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TS ODA-GAIN A1,0.4562,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TS Climatology,0.3359,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TS BRITS,0.3915,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 TS MDS,0.2039,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 WS ODA-GAIN A4,0.9191,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 WS ODA-GAIN A1,0.9125,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 WS Climatology,0.9142,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 WS BRITS,0.8639,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S3 WS MDS,1.0308,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 P ODA-GAIN A4,0.6529,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 P ODA-GAIN A1,0.6555,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 P Climatology,0.6552,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 P BRITS,0.6393,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 P MDS,0.6743,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 RH ODA-GAIN A4,0.7183,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 RH ODA-GAIN A1,0.7204,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 RH Climatology,0.7127,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 RH BRITS,0.6323,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 RH MDS,0.6207,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SWC ODA-GAIN A4,0.6042,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SWC ODA-GAIN A1,0.6086,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SWC Climatology,0.7611,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SWC BRITS,0.3606,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SWC MDS,0.2024,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SW_IN ODA-GAIN A4,0.7064,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SW_IN ODA-GAIN A1,0.6937,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SW_IN Climatology,0.3908,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SW_IN BRITS,0.6169,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 SW_IN MDS,0.5998,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TA ODA-GAIN A4,0.6437,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TA ODA-GAIN A1,0.6345,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TA Climatology,0.5643,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TA BRITS,0.4249,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TA MDS,0.4370,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TS ODA-GAIN A4,0.4730,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TS ODA-GAIN A1,0.4817,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TS Climatology,0.2855,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TS BRITS,0.2823,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 TS MDS,0.1695,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 WS ODA-GAIN A4,0.9507,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 WS ODA-GAIN A1,0.9493,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 WS Climatology,0.9511,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 WS BRITS,0.8546,paper_ABC/data/per_variable.csv,compute_all.py
+Table 5 / Fig 4,S4 WS MDS,1.0268,paper_ABC/data/per_variable.csv,compute_all.py
+Table 6 / Sec 5.4,S1 lt_6h A1 vs Clim (diff),0.4399 vs 0.6166 (+0.1767),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S1 2_to_72h A1 vs Clim (diff),0.5300 vs 0.5853 (+0.0552),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S2 2_to_72h A1 vs Clim (diff),0.6768 vs 0.6047 (-0.0721),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S2 6_to_12h A1 vs Clim (diff),0.5000 vs 0.4834 (-0.0166),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S2 12_to_24h A1 vs Clim (diff),0.5574 vs 0.5495 (-0.0079),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S2 24_to_72h A1 vs Clim (diff),0.6855 vs 0.6033 (-0.0822),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S2 gt_72h A1 vs Clim (diff),0.6056 vs 0.5605 (-0.0451),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S2 ge_168h A1 vs Clim (diff),0.6056 vs 0.5605 (-0.0451),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S3 2_to_72h A1 vs Clim (diff),0.6364 vs 0.5880 (-0.0484),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S3 24_to_72h A1 vs Clim (diff),0.6364 vs 0.5880 (-0.0484),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S3 gt_72h A1 vs Clim (diff),0.6113 vs 0.5634 (-0.0480),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S3 ge_168h A1 vs Clim (diff),0.6113 vs 0.5634 (-0.0480),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S4 2_to_72h A1 vs Clim (diff),0.6777 vs 0.6172 (-0.0604),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S4 6_to_12h A1 vs Clim (diff),0.5865 vs 0.5403 (-0.0462),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S4 12_to_24h A1 vs Clim (diff),0.6407 vs 0.5782 (-0.0624),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 6 / Sec 5.4,S4 24_to_72h A1 vs Clim (diff),0.6780 vs 0.6181 (-0.0600),results/a1_vs_climatology_by_duration.csv,paper_ABC/data/duration_stratified.csv
+Table 7 / Fig 5,All_7_sites A0-BCE - A4 (pos=A4 better) S1 diff [CI],"+0.3726 [+0.2866, +0.4547]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites A0-BCE - A4 (pos=A4 better) S2 diff [CI],"+0.0859 [+0.0613, +0.1066]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites A0-BCE - A4 (pos=A4 better) S3 diff [CI],"+0.0911 [+0.0837, +0.0988]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites A0-BCE - A4 (pos=A4 better) S4 diff [CI],"+0.1274 [+0.1030, +0.1652]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites Climatology - A4 (pos=A4 better) S1 diff [CI],"+0.2069 [+0.1503, +0.2627]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites Climatology - A4 (pos=A4 better) S2 diff [CI],"-0.0760 [-0.1368, -0.0077]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites Climatology - A4 (pos=A4 better) S3 diff [CI],"-0.0775 [-0.1330, -0.0206]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,All_7_sites Climatology - A4 (pos=A4 better) S4 diff [CI],"-0.0745 [-0.1059, -0.0403]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites A0-BCE - A4 (pos=A4 better) S1 diff [CI],"+0.3854 [+0.3036, +0.4671]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites A0-BCE - A4 (pos=A4 better) S2 diff [CI],"+0.0892 [+0.0831, +0.0953]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites A0-BCE - A4 (pos=A4 better) S3 diff [CI],"+0.0917 [+0.0829, +0.1010]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites A0-BCE - A4 (pos=A4 better) S4 diff [CI],"+0.1068 [+0.0962, +0.1154]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites Climatology - A4 (pos=A4 better) S1 diff [CI],"+0.2172 [+0.1530, +0.2814]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites Climatology - A4 (pos=A4 better) S2 diff [CI],"-0.0838 [-0.1326, -0.0314]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites Climatology - A4 (pos=A4 better) S3 diff [CI],"-0.0745 [-0.1070, -0.0316]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 7 / Fig 5,Exclude_small_n_5_sites Climatology - A4 (pos=A4 better) S4 diff [CI],"-0.0874 [-0.1157, -0.0591]",paper_ABC/data/seven_site_contrasts.csv,"compute_all.py -> site_clustered_bootstrap(seed=42, B=10000)"
+Table 8 / Fig 6,S1 (w=1.00) A4/Clim/Blend/Thresh + Clim-Blend CI,"0.4397 / 0.6166 / 0.4397 / 0.4397 | +0.1905 [+0.1781, +0.2028]",paper_ABC/data/blend_test_bootstrap.csv,compute_all.py + blend_validation.json
+Table 8 / Fig 6,S2 (w=0.25) A4/Clim/Blend/Thresh + Clim-Blend CI,"0.6540 / 0.5885 / 0.5832 / 0.5885 | +0.0087 [+0.0011, +0.0165]",paper_ABC/data/blend_test_bootstrap.csv,compute_all.py + blend_validation.json
+Table 8 / Fig 6,S3 (w=0.30) A4/Clim/Blend/Thresh + Clim-Blend CI,"0.6378 / 0.5876 / 0.5798 / 0.6378 | +0.0084 [-0.0008, +0.0175]",paper_ABC/data/blend_test_bootstrap.csv,compute_all.py + blend_validation.json
+Table 8 / Fig 6,S4 (w=0.25) A4/Clim/Blend/Thresh + Clim-Blend CI,"0.6785 / 0.6172 / 0.6061 / 0.6145 | +0.0074 [+0.0035, +0.0114]",paper_ABC/data/blend_test_bootstrap.csv,compute_all.py + blend_validation.json
+Table 9 / Fig 7 / Table A1,CA-LP1 (n=122) LOSO vs In-Site / raw R2,0.6592±0.0331 vs 0.7901±0.0384 / R2=-5.0782,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 9 / Fig 7 / Table A1,US-Me6 (n=90) LOSO vs In-Site / raw R2,0.7433±0.0396 vs 0.6280±0.0711 / R2=-2.6584,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 9 / Fig 7 / Table A1,US-UMB (n=40) LOSO vs In-Site / raw R2,0.5591±0.0147 vs 0.6174±0.0158 / R2=-12.4839,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 9 / Fig 7 / Table A1,US-ARM (n=4) LOSO vs In-Site / raw R2,0.8023±0.0708 vs 0.7736±0.1366 / R2=-14728.1475,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 9 / Fig 7 / Table A1,US-GLE (n=102) LOSO vs In-Site / raw R2,0.8223±0.0340 vs 0.9118±0.0271 / R2=-0.2660,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 9 / Fig 7 / Table A1,US-ICs (n=5) LOSO vs In-Site / raw R2,1.2329±0.2659 vs 0.4595±0.1833 / R2=-1334.5398,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 9 / Fig 7 / Table A1,US-NR1 (n=51) LOSO vs In-Site / raw R2,0.7877±0.0738 vs 0.6909±0.0489 / R2=-6.0271,paper_ABC/data/loso_vs_insite.csv,results/loso/loso_*.json & results/experiments/*_S4_A4_*.json
+Table 10 / Sec 5.6,Train S1 -> Test S1,0.4397 ± 0.0205,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S1 -> Test S2,0.6838 ± 0.1653,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S1 -> Test S3,0.6664 ± 0.1318,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S1 -> Test S4,0.7088 ± 0.0997,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S2 -> Test S1,0.4922 ± 0.0368,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S2 -> Test S2,0.6540 ± 0.1588,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S2 -> Test S3,0.6442 ± 0.1248,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S2 -> Test S4,0.6896 ± 0.0871,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S3 -> Test S1,0.5006 ± 0.0513,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S3 -> Test S2,0.6513 ± 0.1593,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S3 -> Test S3,0.6378 ± 0.1231,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S3 -> Test S4,0.6827 ± 0.0903,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S4 -> Test S1,0.4955 ± 0.0578,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S4 -> Test S2,0.6441 ± 0.1582,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S4 -> Test S3,0.6301 ± 0.1281,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Table 10 / Sec 5.6,Train S4 -> Test S4,0.6785 ± 0.0929,paper_ABC/data/cross_scenario_50e.csv,FINAL_AUDIT_OUTPUT/cross_scenario_corrected/*.csv
+Sec 5.1,MDS S2 unresolved CA-LP1,0/67860 (0.00%),paper_ABC/data/mds_s2_coverage.csv,results/mds_results.csv
+Sec 5.1,MDS S2 unresolved US-Me6,1680/50760 (3.31%),paper_ABC/data/mds_s2_coverage.csv,results/mds_results.csv
+Sec 5.1,MDS S2 unresolved US-UMB,3710/22560 (16.45%),paper_ABC/data/mds_s2_coverage.csv,results/mds_results.csv
+Sec 5.1,MDS S2 unresolved Pooled_Tier1,5390/141180 (3.82%),paper_ABC/data/mds_s2_coverage.csv,results/mds_results.csv
+Abstract / Sec 3.2,S1 realized missing fraction (15 Tier-1 masks),11.57% (11.21%–11.73%),data_cache/masks/*_S1_seed*.npz,M_batch.mean()

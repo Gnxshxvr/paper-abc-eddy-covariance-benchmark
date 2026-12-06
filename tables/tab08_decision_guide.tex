@@ -1,0 +1,28 @@
+\begin{table*}[!t]
+\centering
+\caption{Practitioner decision guide (top) and validation-tuned blend results on held-out test windows (bottom; $w$ tuned strictly on validation split, applied unchanged to test; 10,000-replicate window-level paired bootstrap 95\% CIs across 252 Tier-1 windows; positive diff = Blend has lower error).}
+\label{tab:decision_guide}
+\scriptsize
+\resizebox{\textwidth}{!}{\begin{tabular}{llll}
+\toprule
+Gap Regime & Information Access & Recommended Method & Supporting Evidence (Macro-NRMSE) \\
+\midrule
+Short isolated ($<6$\,h, MCAR) & Forward-causal & LOCF (or GRU-D) & Table~\ref{tab:benchmark}: LOCF 0.2436, GRU-D 0.2457 vs. A4 0.4397 \\
+Short isolated ($<6$\,h, MCAR) & Lookahead available & Linear interpolation (or BRITS) & Table~\ref{tab:benchmark}: Linear 0.1569, BRITS 0.1896 \\
+Multi-hour to multi-day (S2--S4) & Forward-causal (with train history) & Climatology (or Val-Tuned Blend) & Clim 0.5876--0.6172 vs. A4 0.6378--0.6785; Blend 0.5798--0.6061 \\
+Multi-hour to multi-day (S2--S4) & Lookahead available & BRITS (or MDS on S4) & BRITS 0.5444--0.5827; MDS S4 0.5329 (3.82\% S2 unresolved) \\
+Multi-day outage, new tower & No site history (zero-shot) & Zero-shot ODA-GAIN A4 (cautiously) & Table~\ref{tab:loso}: lower than in-site at 3/7 sites, higher at 4/7 \\
+\bottomrule
+\end{tabular}}
+\vspace{2mm}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Scenario (Val $w$, $\tau_d$) & A4 (Test) & Clim (Test) & Blend (Test) & ThreshSwitch & Clim $-$ Blend [95\% CI] & A4 $-$ Blend [95\% CI] \\
+\midrule
+S1 ($w=1.00$, 6\,h) & 0.4397 & 0.6166 & \textbf{0.4397} & 0.4397 & +0.1905 [+0.1781, +0.2028] & +0.0000 [+0.0000, +0.0000] \\
+S2 ($w=0.25$, 0\,h) & 0.6540 & 0.5885 & \textbf{0.5832} & 0.5885 & +0.0087 [+0.0011, +0.0165] & +0.0406 [+0.0170, +0.0641] \\
+S3 ($w=0.30$, 168\,h) & 0.6378 & 0.5876 & \textbf{0.5798} & 0.6378 & +0.0084 [-0.0008, +0.0175] & +0.0437 [+0.0219, +0.0661] \\
+S4 ($w=0.25$, 2\,h) & 0.6785 & 0.6172 & \textbf{0.6061} & 0.6145 & +0.0074 [+0.0035, +0.0114] & +0.0666 [+0.0551, +0.0783] \\
+\bottomrule
+\end{tabular}}
+\end{table*}

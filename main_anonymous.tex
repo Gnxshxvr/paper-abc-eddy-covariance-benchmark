@@ -1,0 +1,234 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\IfFileExists{booktabs.sty}{\usepackage{booktabs}}{\newcommand{\toprule}{\hline\hline}\newcommand{\midrule}{\hline}\newcommand{\bottomrule}{\hline\hline}}
+\usepackage{url}
+\usepackage{array}
+
+\begin{document}
+
+\title{Beyond Random Masks: A Hash-Verified Benchmark for Meteorological Gap Filling Under Structured Sensor Outages at Eddy-Covariance Towers}
+
+\author{\IEEEauthorblockN{Anonymous Authors}\IEEEauthorblockA{Double-Blind Review Copy}}
+
+\maketitle
+
+\begin{abstract}
+Meteorological drivers recorded at half-hourly eddy-covariance towers frequently drop out in contiguous multi-hour to multi-day blocks rather than isolated single timestamps. When imputation models are selected solely under Missing Completely at Random (MCAR) masking (Scenario S1, effective rate 11.57\%), their rankings diverge sharply from structured-outage rankings: across 18 evaluated methods on three core AmeriFlux towers (\texttt{CA-LP1}, \texttt{US-Me6}, \texttt{US-UMB}), Kendall rank correlation between S1 and single-variable block outages (S2) is $\tau = 0.0065$ (95\% bootstrap CI $[-0.4028, +0.4571]$, $p = 1.0000$; Spearman $\rho = 0.0402$), with S3 ($\tau = 0.0327$) and S4 ($\tau = 0.2026$) showing similarly weak agreement, whereas S2 and S3 agree strongly ($\tau = 0.9739$, $p < 0.0001$). Linear interpolation ranks first under S1 (0.1569 macro-NRMSE) but falls to 15th under S2 (0.8859), whereas seasonal climatology rises from 13th under S1 (0.6166) to second under S2 (0.5885) and S3 (0.5876), outperforming every strictly forward-causal neural architecture across S2--S4. Using the adversarial ODA-GAIN family as an ablation reference across both the three-site core (18 methods) and all seven AmeriFlux towers for A4 versus A0-BCE and Leave-One-Site-Out (LOSO) evaluation, we find that gains over static GAIN derive from temporal harmonic context and a causal recurrent backbone (reducing macro-NRMSE by 43.38\% on S1 and 12.42\%--13.84\% on S2--S4), while elapsed-duration and co-missingness encodings offer no measurable benefit over the plain recurrent arm (paired differences of at most 0.0008 macro-NRMSE for A4 versus A1 at 50 epochs). Finally, a per-scenario validation-tuned blend of ODA-GAIN A4 and climatology yields small cell-mean improvements over climatology of 0.89\%--1.80\% on S2--S4 (window-level paired differences $+0.0087$ in S2, $+0.0084$ in S3 with 95\% CI $[-0.0008, +0.0175]$ crossing zero, and $+0.0074$ in S4), framing a practical decision guide stratified by gap duration and lookahead access.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Eddy covariance, AmeriFlux, meteorological gap filling, sensor outages, time-series imputation, rank reversal, benchmarking.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Half-hourly measurements of soil moisture (\texttt{SWC}), soil temperature (\texttt{TS}), relative humidity (\texttt{RH}), incoming shortwave radiation (\texttt{SW\_IN}), air temperature (\texttt{TA}), wind speed (\texttt{WS}), and precipitation (\texttt{P}) underpin ecosystem carbon and energy flux partitioning at flux towers~\cite{baldocchi2001fluxnet,novick2018ameriflux}. Data loggers, power systems, and field instruments do not typically drop individual 30-minute samples at random; instead, telemetry faults, icing, and sensor failures create contiguous gaps spanning hours to weeks~\cite{falge2001gap,reichstein2005separation}. Evaluating gap-filling algorithms on uniform random point masks can therefore give practitioners misleading guidance about which model to deploy operationally~\cite{little2019statistical,qian2024masking}. % [AUTHOR TO CHECK]
+
+Despite this mismatch, time-series imputation studies in environmental and machine learning venues often rely on synthetic random missingness to rank competing architectures, mix forward-causal models with retrospective smoothers that read future observations, or modify evaluation masks across runs. When future context is unavailable during real-time or near-real-time tower monitoring, lookahead algorithms such as bidirectional recurrent networks or linear interpolation between gap endpoints cannot run without waiting days for telemetry recovery~\cite{cao2018brits}. Comparing causal and lookahead architectures in an unstratified leaderboard obscures operational constraints.
+
+To separate true methodological behavior from evaluation artifacts, we construct a reproducible benchmark over seven AmeriFlux towers using deterministic chronological splits and SHA-256 hash-verified test masks (MaskVault). We organize our findings around three primary claims:
+\begin{enumerate}
+    \item \textbf{Claim A (Rank Divergence Under Structured Outages):} Method rankings observed under random masking (S1) show weak or no statistical agreement with rankings under contiguous single-variable blocks (S2), prolonged single-sensor dropouts (S3), and simultaneous multi-sensor outages (S4). Across 18 classical, statistical, and neural methods on three Tier-1 towers, pooled Tier-1 rank correlations between S1 and S2--S4 are near zero ($\tau \le 0.2026$, all pooled Tier-1 $p \ge 0.2599$), whereas S2 and S3 agree strongly ($\tau = 0.9739$) and S4 agrees moderately ($\tau = 0.4379$--$0.4641$).
+    \item \textbf{Claim B (Architectural Drivers in Adversarial Imputers):} Using the causal Outage-Duration-Aware Generative Adversarial Imputation Network (ODA-GAIN) as a controlled reference model across eight ablation configurations and seven towers, accuracy gains over canonical static GAIN come from periodic diurnal/seasonal harmonic encodings ($\boldsymbol{\tau}$) and a causal gated recurrent backbone (A1), which reduce Tier-1 macro-NRMSE by 43.38\% on S1 and 12.42\%--13.84\% on S2--S4. Conditioning on elapsed outage duration ($\hat{\mathbf{r}}$) and instantaneous co-missing depth ($\hat{c}$) provides no measurable benefit at 50 epochs (paired differences of at most 0.0008 macro-NRMSE for A4 versus A1), and is slightly worse at 15 epochs (0.5429 vs. 0.5354 on S1).
+    \item \textbf{Claim C (Practitioner Decision Guide and Hybrid Blending):} No single method dominates every regime. Simple classical baselines (LOCF, linear interpolation) excel at isolated short gaps; seasonal climatology outperforms every strictly forward-causal neural model across S2--S4; retrospective BRITS~\cite{cao2018brits} leads learned models on S1--S3 when future context is available; and a per-scenario validation-tuned linear blend of ODA-GAIN A4 and climatology yields small (0.89\%--1.80\%) cell-mean gains over climatology alone on S2--S4, though the S3 window-level confidence interval crosses zero.
+\end{enumerate}
+
+\section{Related Work}
+
+\subsection{Eddy-Covariance Gap Filling and Meteorological Drivers}
+Standard flux-network pipelines rely on look-up tables and Marginal Distribution Sampling (MDS), which matches meteorological windows of radiation, temperature, and vapor pressure deficit over expanding multi-day radii~\cite{falge2001gap,reichstein2005separation,pastorello2020fluxnet2015}. Early intercomparisons established that artificial gap geometry strongly alters model error across neural networks, look-up tables, and regression trees~\cite{moffat2007comparison}. Because MDS depends on observed meteorological drivers to match flux regimes, missing meteorological inputs halt flux-partitioning workflows unless the meteorological channels themselves are first reconstructed.
+
+Recent flux-community benchmarks emphasize realistic contiguous outages rather than isolated point removal. Irvin et al.~\cite{irvin2021gapfilling} evaluated methane flux models over FLUXNET-CH4 wetlands by sampling gap lengths from actual site distributions and quantifying predictive uncertainty. Zhu et al.~\cite{zhu2022stable} tested a random-forest formulation across 94 FLUXNET2015 towers using artificial gaps from 1 to 30 days, showing stable behavior relative to MDS on long carbon and energy gaps. Tefera et al.~\cite{tefera2026subdaily} benchmarked machine-learning and deep-learning estimators across six European FLUXNET sites under 6--24\,h contiguous outages and incorporated surface energy-balance closure checks, observing that tree ensembles retained more stable energy residuals than deep networks during prolonged missing blocks. Our study complements these flux-focused efforts by focusing directly on the seven foundational meteorological driver channels, enforcing strict forward-causal versus retrospective access panels, testing generative adversarial imputers alongside classical and recurrent baselines, locking test masks via SHA-256 hashes, and dissecting exact feature contributions via ablation. % [AUTHOR TO CHECK]
+
+\subsection{Multivariate Time-Series Imputation Architectures}
+Classical univariate and cross-sectional estimators include Last Observation Carried Forward (LOCF), linear and spline interpolation, $k$-nearest neighbors (kNN)~\cite{troyanskaya2001knn}, and chained equations (MICE)~\cite{vanbuuren2011mice}. Deep imputation architectures incorporate missingness directly into temporal recurrence or generative objectives. GRU-D~\cite{che2018grud} modifies a gated recurrent unit~\cite{cho2014learning} with trainable exponential decay toward empirical means and last observed values based on time intervals since measurement. BRITS~\cite{cao2018brits} runs forward and backward recurrent predictors across each window and enforces consistency across directions, utilizing both past and future observations.
+
+Generative adversarial imputers adapt adversarial minimax training~\cite{arjovsky2017wgan,gulrajani2017wgangp} to missingness reconstruction. GAIN~\cite{yoon2018gain} supplies observed entries, the observation mask, and a partial hint matrix to a discriminator trained to identify imputed coordinates. GRUI-GAN~\cite{luo2018gruigan} pairs time-decaying recurrent cells with adversarial reconstruction, while CWGAIN-GP~\cite{wang2024cwgain} applies conditional Wasserstein adversarial training with summary statistics for contiguous gaps. Attention and diffusion alternatives include SAITS~\cite{du2023saits}, which combines diagonally masked self-attention blocks, and CSDI~\cite{tashiro2021csdi}, which samples imputations via conditional score-based diffusion.
+
+\subsection{Evaluation Pitfalls Under Realistic Missingness}
+Methodological audits across healthcare and general time-series benchmarks show that preprocessing order, masking design, and data-splitting choices shift leaderboard orderings~\cite{du2024tsibench,qian2024masking}. Specifically, Qian et al.~\cite{qian2024masking} analyzed how random masking obscures structural differences compared with block or non-random patterns and documented sensitivity of deep models to preprocessing and normalization timing. Poette et al.~\cite{poette2026benchmarking} contrasted random point removal against clinical monitoring dropouts in critical-care series and noted that random masking compresses performance separation whereas simple linear interpolation remains competitive on brief gaps. Our benchmark transfers these protocol safeguards to tower meteorology with explicit causal constraints and site-clustered inference. % [AUTHOR TO CHECK]
+
+\section{Benchmark Design}
+
+\subsection{Towers, Quality Control, and Chronological Splits}
+We analyze raw half-hourly BASE-BADM ZIP archives from seven AmeriFlux towers spanning pine, broadleaf, subalpine, cropland, and Arctic tundra biomes~\cite{amf_calp1,amf_usme6,amf_usumb,amf_usarm,amf_usgle,amf_usics,amf_usnr1} (Table~\ref{tab:sites}). All raw archives remain unmodified on disk; data ingestion parses the compressed CSVs directly in memory. Quality control maps values $\le -1000$ (AmeriFlux missing code \texttt{-9999}) to NaN, converts valid \texttt{SWC} from percent to $\mathrm{m}^3\,\mathrm{m}^{-3}$ while discarding values outside $[0, 100]\%$, clips small nighttime \texttt{SW\_IN} radiometer drift in $[-50, 0)\,\mathrm{W\,m}^{-2}$ to zero (and rejects $< -50$), clips \texttt{RH} above $100\%$ to $100\%$ (rejecting $< 0\%$), and rejects negative \texttt{WS}.
+
+We select three high-completeness core towers (\texttt{CA-LP1}, \texttt{US-Me6}, \texttt{US-UMB}; Tier-1) for the full 18-method benchmark and ablation matrix, and reserve all seven sites for the expanded A4 versus A0-BCE contrast, classical comparison, and Leave-One-Site-Out (LOSO) transfer tests. Within each site, common-valid rows (timestamps where all seven target channels are simultaneously valid post-QC) are partitioned strictly chronologically into 70\% training, 10\% validation, and 20\% held-out test spans. Per-variable Z-score scalers ($\mu_j, \sigma_j$) and seasonal climatology lookup tables are fit exclusively on the training partition to prevent distribution leakage. Continuous 336-step (7-day) windows are extracted inside uninterrupted common-valid runs using a 24\,h sliding stride on training/validation and non-overlapping 7-day windows on the test split. Note that \texttt{US-ARM} and \texttt{US-ICs} contain high historical missingness in soil sensors (\texttt{SWC}/\texttt{TS}), leaving only $n_{\text{test}}=4$ and $n_{\text{test}}=5$ contiguous 7-day test windows, respectively; we explicitly flag both sites and report 7-site analyses both with and without them.
+
+\input{tables/tab01_sites.tex}
+
+\subsection{Outage Scenarios and Hash-Verified Masks}
+Every model, ablation arm, and classical baseline evaluates on bitwise-identical missingness tensors retrieved from MaskVault, which stores frozen per-(site, scenario, seed) mask archives paired with SHA-256 digests:
+\begin{itemize}
+    \item \textbf{S1 (MCAR):} Window-level Bernoulli point masking cycling through 5\%, 10\%, and 20\% nominal rates; across the 15 Tier-1 test files, the realized effective missing fraction is 11.57\% (min 11.21\%, max 11.73\%).
+    \item \textbf{S2 (Single-Variable Contiguous Blocks):} Continuous single-channel blocks cycling across durations of 6, 12, 24, 72, and 168\,h.
+    \item \textbf{S3 (Single-Sensor Outage):} Prolonged single-sensor dropouts cycling across 24, 48, 72, and 168\,h and rotating across all seven variables.
+    \item \textbf{S4 (Multi-Channel Simultaneous Dropouts):} Joint outages affecting either 2 or 3 variables over 6, 12, 24, 48, and 72\,h intervals.
+\end{itemize}
+Five independent random seeds (1 through 5) generate five distinct frozen test masks per (site, scenario) pair.
+
+\subsection{Information-Access Panels and Training Disclosures}
+We partition the 18 evaluated configurations into two operational panels based on whether future timestamps within a 336-step window are read during imputation:
+\begin{itemize}
+    \item \textbf{Panel A (Strictly Forward-Causal):} Zero future access. Includes LOCF, training-split Median, Seasonal Climatology (day-of-year $\times$ half-hour bin lookup fit on train split), GRU-D~\cite{che2018grud}, GRUI-GAN~\cite{luo2018gruigan}, and all ODA-GAIN variants (A0--A4).
+    \item \textbf{Panel B (Retrospective / Lookahead):} Accesses future steps or whole-window context. Includes Linear interpolation, cubic Spline, kNN ($k=5$)~\cite{troyanskaya2001knn}, MICE~\cite{vanbuuren2011mice}, 6-tier AmeriFlux MDS, BRITS~\cite{cao2018brits}, CWGAIN-GP~\cite{wang2024cwgain} (which uses a forward generator conditioned on window-global mean and variance across all 336 steps), SAITS~\cite{du2023saits}, and CSDI~\cite{tashiro2021csdi}.
+\end{itemize}
+\textbf{Training Budget and Convergence Disclosures:} All primary learned runs use a 50-epoch maximum budget (early stopping patience 4--10 epochs); an additional 15-epoch suite checks ablation sensitivity. Optimizer learning rates differ by model family in the codebase: adversarial architectures (ODA-GAIN, CWGAIN-GP, GRUI-GAN) train with Adam at $\text{lr}=10^{-4}$ ($\beta_1=0.5, \beta_2=0.9$), whereas GRU-D, BRITS, SAITS, and CSDI use Adam at $\text{lr}=10^{-3}$. On Tier-1 runs, SAITS terminated early at epochs 1--6 before converging, while CSDI ran without temporal conditioning inside its diffusion backbone; accordingly, both architectures carry an inconclusive marker (*) across tables and are excluded from superiority claims.
+
+\subsection{Metrics and Statistical Protocol}
+To avoid averaging incompatible physical units ($^\circ\text{C}$, $\%$, $\mathrm{mm}$, $\mathrm{W\,m}^{-2}$, $\mathrm{m}^3\,\mathrm{m}^{-3}$, $\mathrm{m\,s}^{-1}$), all primary comparisons report dimensionless macro-averaged Normalized RMSE (macro-NRMSE), defined as
+\begin{equation}
+\mathrm{NRMSE}_j = \frac{\sqrt{\frac{1}{|\mathcal{M}_j|}\sum_{(w,t)\in\mathcal{M}_j} (\hat{x}_{w,t,j} - x_{w,t,j})^2}}{\sigma^{\text{train}}_j},
+\end{equation}
+computed strictly over artificially masked entries $\mathcal{M}_j = \{(w,t) : M_{w,t,j}=1\}$ after inverse-transforming predictions back to physical units, then averaged across observed target channels ($\mathrm{macro\text{-}NRMSE} = \frac{1}{V_{\text{obs}}}\sum_j \mathrm{NRMSE}_j$). Mixed-unit RMSE/MAE and unclamped raw $R^2$ appear only in Supplementary Table~\ref{tab:supp_mixed}.
+
+We adopt a \textbf{single sign convention} everywhere in this study: for any paired contrast $\text{Reference} - \text{Candidate}$, a positive value means the named Candidate achieves \textbf{lower error} (better performance). Because the Tier-1 core contains only $S=3$ independent towers ($n=15$ site$\times$seed cells share repeated site observations across seeds), $p$-values on Tier-1 comparisons are treated strictly as descriptive summaries rather than confirmatory hypothesis tests, and we do not headline $p < 0.0001$ claims on 3-site pools. Confirmatory inference relies on the 7-site ($S=7$ and $S=5$) site-clustered bootstrap~\cite{efron1994introduction} (10,000 resamples, fixed RNG seed 42) and window-level paired bootstrap confidence intervals for the validation-tuned blend. Rank-order stability is assessed via Kendall's $\tau$ and Spearman's $\rho$, with 10,000-replicate bootstrap CIs over methods.
+
+\section{ODA-GAIN as a Reference Imputation Model}
+We employ ODA-GAIN not as an uncontested state-of-the-art solution, but as a controlled modular testbed for separating causal temporal recurrence, seasonal/diurnal inductive bias, and explicit outage-metadata conditioning. Given normalized masked observations $\mathbf{z}_t = \mathbf{m}_t \odot \tilde{\mathbf{x}}_t \in \mathbb{R}^7$ and binary observation mask $\mathbf{m}_t \in \{0,1\}^7$, observed coordinates are preserved via hard replacement:
+\begin{equation}
+\mathbf{x}^{\text{imp}}_t = \mathbf{m}_t \odot \mathbf{z}_t + (1 - \mathbf{m}_t) \odot \hat{\mathbf{x}}_t,
+\end{equation}
+where $\hat{\mathbf{x}}_t$ denotes the generator prediction inverse-transformed afterward via $(\mu^{\text{train}}, \sigma^{\text{train}})$.
+
+Three causal auxiliary signals are constructed without reading future observations:
+\begin{itemize}
+    \item \textbf{Harmonic Time Context ($\boldsymbol{\tau}_t \in \mathbb{R}^4$):} $[\sin(2\pi \text{tod}_t), \cos(2\pi \text{tod}_t), \sin(2\pi \text{doy}_t), \cos(2\pi \text{doy}_t)]$ encoding normalized half-hour of day and day of year.
+    \item \textbf{Split-Continuous Outage Run-Length ($\hat{\mathbf{r}}_t \in [0,1]^7$):} Backward elapsed time since last valid observation per channel, normalized by 168\,h.
+    \item \textbf{Co-Missingness Depth ($\hat{c}_t \in [0,1]$):} Instantaneous fraction of missing channels across the seven targets at step $t$, $\frac{1}{7}\sum_{j=1}^7 (1 - m_{t,j})$.
+\end{itemize}
+Eight ablation arms isolate each component: static per-step two-layer MLPs ($H=128$, ReLU) trained with BCE (\texttt{A0-BCE}, dim 14: $[\mathbf{z},\mathbf{m}]$) or WGAN-GP (\texttt{A0-WGAN}, dim 14); MLPs augmented with $\boldsymbol{\tau}_t$ (\texttt{A0+tau-BCE}, \texttt{A0+tau-WGAN}, dim 18); and unidirectional single-layer GRU generators ($H=128$, linear readout $\mathbb{R}^{128}\to\mathbb{R}^7$, strictly forward-causal) trained with WGAN-GP (\texttt{A1}: dim 18 $[\mathbf{z},\mathbf{m},\boldsymbol{\tau}]$; \texttt{A2}: $+\hat{\mathbf{r}}$, dim 25; \texttt{A3}: $+\hat{c}$, dim 19; \texttt{A4}: $+\hat{\mathbf{r}}+\hat{c}$, dim 26). Both critics operate step-wise over $[\mathbf{x}^{\text{imp}}_t;\mathbf{h}_t]\in\mathbb{R}^{14}$ with hint sampling rate $p_{\text{hint}}=0.9$, gradient penalty $\lambda_{\text{GP}}=10.0$, and reconstruction weight $\alpha=1.0$. For inference from saved checkpoints, only generator weights are loaded due to critic dropout-layer index differences across archived checkpoints.
+
+\section{Results}
+
+\subsection{Primary Tier-1 Benchmark Overview}
+Table~\ref{tab:benchmark} and Fig.~\ref{fig:benchmark} summarize macro-NRMSE across all 18 methods on the three core towers ($n=15$ cells, 50-epoch budget). Under isolated random gaps (S1), simple local smoothers win each panel: forward-causal LOCF achieves \texttt{0.2436} (just ahead of GRU-D at \texttt{0.2457}), while retrospective linear interpolation reaches \texttt{0.1569} (ahead of BRITS at \texttt{0.1896}).
+
+Across structured multi-hour and multi-day outages (S2--S4), however, the ordering shifts sharply. Within Panel~A, seasonal climatology (\texttt{0.5885} in S2, \texttt{0.5876} in S3, \texttt{0.6172} in S4) outperforms \textbf{all} strictly forward-causal learned architectures, including ODA-GAIN A4 (\texttt{0.6540}, \texttt{0.6378}, \texttt{0.6785}), GRUI-GAN (\texttt{0.6700}, \texttt{0.6452}, \texttt{0.6498}), and GRU-D (\texttt{0.6933}, \texttt{0.6649}, \texttt{0.6539}). Within Panel~B, bidirectional BRITS yields the lowest learned error on S1--S3 (\texttt{0.1896}, \texttt{0.5827}, \texttt{0.5563}), whereas statistical MDS leads all methods on multi-variable S4 (\texttt{0.5329}) ahead of MICE (\texttt{0.5392}) and BRITS (\texttt{0.5444}). MDS is not always complete, leaving 3.82\% of S2 missing cells unresolved across Tier-1 towers (\texttt{5,390 / 141,180}: \texttt{0 / 67,860} at \texttt{CA-LP1}, \texttt{1,680 / 50,760} or 3.31\% at \texttt{US-Me6}, and \texttt{3,710 / 22,560} or 16.45\% at \texttt{US-UMB}).
+
+\input{tables/tab02_benchmark_tier1.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F2_benchmark_panels.pdf}
+\caption{Tier-1 primary benchmark macro-NRMSE across Scenarios S1--S4 grouped by operational information-access panel (50-epoch budget, $n=15$ cells). Spline values on S2--S4 (23.50, 19.29, 3.63) exceed axis bounds; SAITS* and CSDI* are marked inconclusive.}
+\label{fig:benchmark}
+\end{figure}
+
+\subsection{Rank Divergence Between Random and Structured Outages (Claim A)}
+Random masking fails to predict performance under realistic sensor failures (Table~\ref{tab:rank_reversal}, Fig.~\ref{fig:rank_reversal}). Across the 18 ranked methods, pooled Tier-1 Kendall correlation between S1 and S2 rankings is effectively zero ($\tau = 0.0065$, 95\% bootstrap CI $[-0.4028, +0.4571]$, $p = 1.0000$; Spearman $\rho = 0.0402$, $p = 0.8740$). Weak, statistically indistinguishable correlations persist for S1 versus S3 ($\tau = 0.0327$, 95\% CI $[-0.3836, +0.4676]$, $p = 0.8814$; $\rho = 0.0444$) and S1 versus S4 ($\tau = 0.2026$, 95\% CI $[-0.2587, +0.6212]$, $p = 0.2599$; $\rho = 0.2549$). Dropping near-duplicate ODA-GAIN variants (\texttt{A0-WGAN} and \texttt{A1}, leaving 16 distinct methods) confirms this lack of agreement: $\tau = 0.0000$ ($p = 1.0000$) for S1 versus S2 and S1 versus S3, and $\tau = 0.1333$ ($p = 0.5056$) for S1 versus S4. By contrast, S2 and S3 agree strongly ($\tau = 0.9739$, $p < 0.0001$, $\rho = 0.9959$), while S4 agrees moderately with S2 ($\tau = 0.4641$, $p = 0.0067$, $\rho = 0.5624$) and S3 ($\tau = 0.4379$, $p = 0.0109$, $\rho = 0.5583$). Per-site checks exhibit the same pattern at every individual tower, with \texttt{CA-LP1} S1 versus S4 reaching $\tau = 0.3725$ ($p = 0.0324$, unadjusted for multiple comparisons).
+
+Concrete rank inversions explain this divergence. Linear interpolation drops from rank 1 in S1 (\texttt{0.1569}) to rank 15 in S2 (\texttt{0.8859}) and S3 (\texttt{0.8584}), and cubic spline drops from rank 2 (\texttt{0.1817}) to rank 18 across S2--S4 (\texttt{23.5008}, \texttt{19.2935}, \texttt{3.6341}) due to high-order boundary overshoot across long gaps. Conversely, seasonal climatology jumps from rank 13 in S1 (\texttt{0.6166}) to rank 2 in S2 and S3, while MDS rises from rank 10 in S1 (\texttt{0.4761}) to rank 1 in S4 (\texttt{0.5329}). Because these statistics reflect 18 chosen baselines on three Tier-1 sites, exact $\tau$ magnitudes are scope-dependent, yet the qualitative conclusion is clear: MCAR leaderboards select brittle local interpolators and discard strong seasonal baselines. % [AUTHOR TO CHECK]
+
+\input{tables/tab03_rank_reversal.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F1_rank_reversal.pdf}
+\caption{Method rank reversal across 18 benchmarked approaches between random MCAR masking (S1) and contiguous outage regimes (S2--S4) on Tier-1 towers.}
+\label{fig:rank_reversal}
+\end{figure}
+
+\subsection{Architectural Drivers of Adversarial Imputation Gains (Claim B)}
+Table~\ref{tab:ablation} and Fig.~\ref{fig:ablation} trace all eight ODA-GAIN ablation arms across both 50-epoch and 15-epoch schedules, using our single sign convention ($\text{Reference} - \text{Candidate}$, where positive values denote error reduction). Relative to canonical static GAIN (\texttt{A0-BCE}) at 50 epochs, the full \texttt{A4} configuration cuts Tier-1 macro-NRMSE by \textbf{43.38\%} under S1 (\texttt{0.7765} $\to$ \texttt{0.4397}), \textbf{12.42\%} under S2 (\texttt{0.7467} $\to$ \texttt{0.6540}), \textbf{12.54\%} under S3 (\texttt{0.7292} $\to$ \texttt{0.6378}), and \textbf{13.84\%} under S4 (\texttt{0.7875} $\to$ \texttt{0.6785}).
+
+Decomposing this trajectory isolates exactly two active drivers:
+\begin{enumerate}
+    \item \textbf{Harmonic Time Context ($\boldsymbol{\tau}$):} Adding $\boldsymbol{\tau}$ to the static MLP (\texttt{A0-WGAN} minus \texttt{A0+tau-WGAN}) reduces macro-NRMSE by \texttt{+0.0608} in S1 (\texttt{0.7794} to \texttt{0.7186}), \texttt{+0.0643} in S2 (\texttt{0.7460} to \texttt{0.6817}), \texttt{+0.0545} in S3 (\texttt{0.7297} to \texttt{0.6753}), and \texttt{+0.0571} in S4 (\texttt{0.7859} to \texttt{0.7288}). Switching the static critic from BCE to WGAN-GP (\texttt{A0-BCE} minus \texttt{A0-WGAN}) yields near-zero change (\texttt{-0.0029} to \texttt{+0.0016}).
+    \item \textbf{Causal Recurrent Backbone (GRU):} Replacing the MLP with a forward GRU (\texttt{A0+tau-WGAN} minus \texttt{A1}) produces the largest single improvement under S1 (\texttt{+0.2787}, dropping from \texttt{0.7186} to \texttt{0.4399}), accompanied by smaller improvements across S2 (\texttt{+0.0285}), S3 (\texttt{+0.0370}), and S4 (\texttt{+0.0511}).
+\end{enumerate}
+By contrast, feeding explicit outage run-length $\hat{\mathbf{r}}$ (\texttt{A2}), co-missingness depth $\hat{c}$ (\texttt{A3}), or both (\texttt{A4}) offers \textbf{no measurable benefit} over \texttt{A1} (paired differences of at most \texttt{0.0008} macro-NRMSE for \texttt{A4} versus \texttt{A1} at 50 epochs: \texttt{A1 - A4} = \texttt{+0.0002} in S1, \texttt{-0.0008} in S2, \texttt{+0.0005} in S3, and \texttt{-0.0008} in S4; maximum $|\text{A2..4} - \text{A1}|$ is \texttt{0.0060} at 50 epochs and \texttt{0.0075} at 15 epochs). We observe that a forward GRU already tracks missingness history implicitly through its masked input gates, rendering explicit $\hat{\mathbf{r}}$ and $\hat{c}$ inputs redundant. % [AUTHOR TO CHECK]
+
+\input{tables/tab04_ablation.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F3_ablation_trajectory.pdf}
+\caption{Ablation trajectory from canonical static GAIN (\texttt{A0}) through harmonic encoding (\texttt{+$\tau$}), causal GRU recurrence (\texttt{A1}), and outage encodings (\texttt{A2}--\texttt{A4}) at 50 epochs (Tier-1, $n=15$).}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Per-Variable Patterns and Duration Stratification}
+Disaggregating error across the seven meteorological channels clarifies \emph{why} forward-causal neural networks struggle against climatology on multi-day outages (Table~\ref{tab:per_variable}, Fig.~\ref{fig:per_var}). Under S2--S4, ODA-GAIN A4 consistently improves over climatology on slow-evolving soil moisture \texttt{SWC} (\texttt{0.6459} vs. \texttt{0.7788} in S2; \texttt{0.5777} vs. \texttt{0.6436} in S3; \texttt{0.6042} vs. \texttt{0.7611} in S4), and retains small edges on precipitation \texttt{P} (S1--S4) and wind speed \texttt{WS} (S1, S2, S4). Conversely, climatology strongly beats A4 on variables governed by rigid diurnal and seasonal cycles once local temporal memory decays: \texttt{SW\_IN} (\texttt{0.4007} vs. \texttt{0.6937} in S2; \texttt{0.4229} vs. \texttt{0.7355} in S3; \texttt{0.3908} vs. \texttt{0.7064} in S4), \texttt{TS} (\texttt{0.2623} vs. \texttt{0.4955} in S2), and \texttt{TA} (\texttt{0.6372} vs. \texttt{0.7067} in S2; \texttt{0.5643} vs. \texttt{0.6437} in S4). Lookahead BRITS leads across most individual channels in S1--S3, while MDS excels on \texttt{SWC} and \texttt{TS} during long multi-variable failures.
+
+\input{tables/tab05_per_variable.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F4_per_variable_heatmap.pdf}
+\caption{Per-variable NRMSE contrast ($\text{Climatology} - \text{A4}$; positive blue cells indicate A4 has lower error than climatology, negative red cells indicate climatology wins).}
+\label{fig:per_var}
+\end{figure}
+
+Duration-stratified evaluation on identical masked cells from the duration-stratified analysis confirms there is \textbf{no} outage-length window in S2, S3, or S4 where \texttt{A1} outperforms climatology (Table~\ref{tab:duration}). The gap is narrowest at moderate single-channel lengths (\texttt{[6, 12)}\,h in S2: \texttt{0.5000} vs. \texttt{0.4834}, difference \texttt{-0.0166}; \texttt{[12, 24)}\,h in S2: \texttt{0.5574} vs. \texttt{0.5495}, difference \texttt{-0.0079}) and widens to \texttt{-0.0822} over \texttt{[24, 72]}\,h in S2 and \texttt{-0.0600} in S4. Only under S1 (dominated by isolated 0.5\,h gaps under \texttt{$<$ 6}\,h) does \texttt{A1} outperform climatology (\texttt{0.4399} vs. \texttt{0.6166}).
+
+\input{tables/tab06_duration_stratified.tex}
+
+\subsection{Practitioner Decision Guide and Validation-Tuned Blend (Claim C)}
+Combining panel constraints, gap-duration behavior, and per-variable error profiles yields the tiered decision guide in Table~\ref{tab:decision_guide} (top). For short isolated gaps ($<$ 6\,h), zero-lookahead practitioners should use LOCF (\texttt{0.2436}) and retrospective pipelines should use linear interpolation (\texttt{0.1569}). When outages exceed several hours under forward-causal deployment, seasonal climatology (\texttt{0.5876}--\texttt{0.6172}) is stronger and simpler than standalone neural generators, whereas retrospective workflows with observed future boundaries should deploy bidirectional BRITS (\texttt{0.5444}--\texttt{0.5827}) or MDS (\texttt{0.5329} on S4).
+
+Because A4 captures short-range autocorrelation and \texttt{SWC} persistence while climatology anchors multi-day diurnal/seasonal baselines on \texttt{SW\_IN} and \texttt{TS}, we tested a simple convex blend $w\,\hat{\mathbf{x}}_{\text{A4}} + (1-w)\,\hat{\mathbf{x}}_{\text{Clim}}$ and a run-length threshold switch using only \textbf{validation} windows and deterministic validation masks (climatology fit on train only). No test window or test score influenced $w$ or threshold $\tau_d$. Per-scenario validation grid search selected blend weights $w \in \{1.00, 0.25, 0.30, 0.25\}$ (and switch thresholds $\tau_d \in \{6, 0, 168, 2\}$\,h) for Scenarios S1 through S4, respectively. Applied unchanged to the held-out test set (Table~\ref{tab:decision_guide} bottom, Fig.~\ref{fig:blend}), the blend improves over both standalone A4 and standalone climatology on every outage scenario: cell-mean NRMSE drops by 0.89\% in S2 (\texttt{0.5885} to \texttt{0.5832}), 1.33\% in S3 (\texttt{0.5876} to \texttt{0.5798}), and 1.80\% in S4 (\texttt{0.6172} to \texttt{0.6061}), while keeping \texttt{0.4397} in S1. Across 252 test windows, window-level paired bootstrap 95\% CIs show small gains over climatology: \texttt{+0.0087} (\texttt{[+0.0011, +0.0165]}) in S2, \texttt{+0.0084} (\texttt{[-0.0008, +0.0175]}, crossing zero) in S3, and \texttt{+0.0074} (\texttt{[+0.0035, +0.0114]}) in S4. Cell-mean relative reductions differ slightly from window-level paired differences because cell means weight the three towers equally whereas window-level pooling weights towers by test window count. % [AUTHOR TO CHECK]
+
+\input{tables/tab08_decision_guide.tex}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/F6_blend_performance.pdf}
+\caption{Validation-tuned blend versus standalone ODA-GAIN A4 and seasonal climatology on Tier-1 test windows (left) and window-level paired bootstrap 95\% CIs over climatology across 252 windows (right).}
+\label{fig:blend}
+\end{figure}
+
+\subsection{Cross-Site (LOSO) and Cross-Scenario Transfer}
+Table~\ref{tab:loso} and Fig.~\ref{fig:loso} compare zero-shot Leave-One-Site-Out (LOSO) ODA-GAIN A4 against in-site trained A4 on Scenario S4 across all seven sites. Zero-shot LOSO does \textbf{not} fail uniformly: its macro-NRMSE is \textbf{lower} than in-site training at three towers---\texttt{CA-LP1} (\texttt{0.6592} vs. \texttt{0.7901}, \texttt{In-Site - LOSO = +0.1309}), \texttt{US-UMB} (\texttt{0.5591} vs. \texttt{0.6174}, \texttt{+0.0583}), and \texttt{US-GLE} (\texttt{0.8223} vs. \texttt{0.9118}, \texttt{+0.0895})---and higher at four towers: \texttt{US-Me6} (\texttt{0.7433} vs. \texttt{0.6280}), \texttt{US-NR1} (\texttt{0.7877} vs. \texttt{0.6909}), \texttt{US-ARM} (\texttt{0.8023} vs. \texttt{0.7736}, $n_{\text{test}}=4$), and Arctic tundra \texttt{US-ICs} (\texttt{1.2329} vs. \texttt{0.4595}, $n_{\text{test}}=5$). Two important caveats apply: first, unclamped raw $R^2$ explodes negatively on tiny test subsets (\texttt{-14,728.15} at \texttt{US-ARM}, \texttt{-1,334.54} at \texttt{US-ICs}; Supplementary Table~\ref{tab:supp_mixed}) because target variance within 4--5 masked blocks can approach zero; second, WGAN-GP critic loss diverged rapidly during multi-site LOSO training (e.g., reaching \texttt{d\_loss = -916.85} by epoch 12 at \texttt{CA-LP1}, selecting epoch 2 checkpoints), confounding pure domain-shift interpretation.
+
+Authoritative 50-epoch cross-scenario evaluation (Table~\ref{tab:cross_scenario}) shows asymmetric transfer: models trained under multi-variable S4 generalize best down every structured test column (\texttt{0.6441} on S2, \texttt{0.6301} on S3, \texttt{0.6785} on S4), whereas training purely on S1 MCAR yields the highest errors on S2--S4 (\texttt{0.6838}, \texttt{0.6664}, \texttt{0.7088}).
+
+\input{tables/tab09_loso.tex}
+\input{tables/tab10_cross_scenario.tex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/F7_loso_vs_insite.pdf}
+\caption{Zero-shot LOSO versus in-site trained ODA-GAIN A4 on Scenario S4 across all seven AmeriFlux sites ($n=5$ seeds). Small test sets (\texttt{US-ARM} $n=4$, \texttt{US-ICs} $n=5$) are marked with asterisks.}
+\label{fig:loso}
+\end{figure*}
+
+\subsection{Seven-Site Generalization Contrast}
+To overcome the 3-cluster limitation of the Tier-1 matrix, Table~\ref{tab:seven_site} and Fig.~\ref{fig:seven_site} pool all seven towers where \texttt{A4}, \texttt{A0-BCE}, and five classical baselines are completely observed ($S=7$ site clusters, 5 seeds each). With positive values indicating lower error for \texttt{A4}, \texttt{A0-BCE - A4} is positive at \textbf{7/7 sites across all four scenarios} (\texttt{+0.3726} \texttt{[+0.2866, +0.4547]} in S1, \texttt{+0.0859} \texttt{[+0.0613, +0.1066]} in S2, \texttt{+0.0911} \texttt{[+0.0837, +0.0988]} in S3, \texttt{+0.1274} \texttt{[+0.1030, +0.1652]} in S4; all $p < 0.0001$), and remains positive at \textbf{5/5 sites} when excluding \texttt{US-ARM} and \texttt{US-ICs}. Conversely, \texttt{Climatology - A4} is positive at 7/7 sites in S1 (\texttt{+0.2069}, \texttt{[+0.1503, +0.2627]}), but negative in S2 (\texttt{-0.0760}, \texttt{[-0.1368, -0.0077]}, A4 better at only 2/7 sites), S3 (\texttt{-0.0775}, \texttt{[-0.1330, -0.0206]}, 2/7), and S4 (\texttt{-0.0745}, \texttt{[-0.1059, -0.0403]}, 1/7). Excluding the two small-$n$ sites sharpens this contrast (\texttt{0/5} sites better in S4, \texttt{-0.0874} \texttt{[-0.1157, -0.0591]}), confirming across seven biomes that A4 reliably improves on static GAIN yet consistently trails climatology on structured outages when site training data exist.
+
+\input{tables/tab07_seven_site.tex}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/F5_seven_site_contrasts.pdf}
+\caption{Per-site paired macro-NRMSE contrasts across all seven AmeriFlux towers: A0-BCE minus A4 (left) and Climatology minus A4 (right). Positive bars favor A4.}
+\label{fig:seven_site}
+\end{figure*}
+
+\section{Discussion and Limitations}
+Several structural constraints bound our findings and motivate follow-up work:
+\begin{itemize}
+    \item \textbf{Three-Site Core vs. Seven-Site Partial Coverage:} All 18 methods, including BRITS, GRU-D, GRUI-GAN, and MDS, were executed in full on only three Tier-1 sites ($S=3$ clusters). Completing the remaining learned baselines at \texttt{US-GLE}, \texttt{US-NR1}, \texttt{US-ARM}, and \texttt{US-ICs} is required before claiming cross-biome generality for non-ODA architectures. % [AUTHOR TO CHECK]
+    \item \textbf{Synthetic Outages vs. Natural Drift and Training Mismatch:} S1--S4 sample prescribed geometric patterns on top of continuous common-valid spans rather than replicating natural sensor degradation (e.g., gradual battery voltage sag or calibration drift). Furthermore, training masks do not perfectly mirror every downstream outage regime, explaining why S4-trained networks transfer better than S1-trained networks.
+    \item \textbf{Inconclusive Baselines and Heterogeneous Learning Rates:} SAITS (stopped at epochs 1--6) and CSDI (missing temporal conditioning) are reported as inconclusive (*), and neural optimizers used different learning rates ($10^{-4}$ for adversarial models vs. $10^{-3}$ for recurrent/attention baselines). Fair hyperparameter-matched re-runs are needed for definitive ranking against modern diffusion and transformer imputers.
+    \item \textbf{LOSO Critic Divergence and Absence of Flux Propagation:} Early critic divergence during multi-site LOSO training (epochs 2--12) confounds zero-shot generalization estimates. In addition, we evaluate meteorological driver accuracy directly without propagating imputed drivers through ecosystem flux partitioning (\texttt{NEE}, \texttt{LE}, \texttt{H}) or surface energy balance diagnostics~\cite{tefera2026subdaily}.
+\end{itemize}
+
+\section{Conclusion}
+Evaluating meteorological gap-filling algorithms exclusively on random point masks produces weak or absent rank agreement with structured sensor outages ($\tau = 0.0065$ between S1 and S2 across 18 methods, vs. $\tau = 0.9739$ between S2 and S3), elevating brittle interpolators that fail under multi-hour sensor outages. Across controlled ablations on three core towers and paired 7-site bootstrap contrasts, replacing static GAIN MLPs with periodic harmonic encodings and a forward causal GRU (\texttt{A1}) drives the full accuracy improvement over canonical GAIN, while explicit outage-duration and co-missingness encodings offer no measurable benefit (paired differences $\le 0.0008$ macro-NRMSE for \texttt{A4} vs. \texttt{A1} at 50 epochs). Operationally, practitioners should choose methods by access and gap regime: LOCF or linear interpolation for short isolated gaps, bidirectional BRITS (or MDS on multi-variable blocks) when lookahead context is available, and seasonal climatology---optionally blended with a per-scenario validation-tuned causal GRU (noting small 0.89\%--1.80\% cell-mean gains and a zero-crossing S3 interval)---when strict forward causality is required during extended outages.
+
+\section*{Data and Code Availability}
+Raw half-hourly observations originate from the publicly archived AmeriFlux BASE-BADM releases (\texttt{US-NR1}, \texttt{US-GLE}, \texttt{US-UMB}, \texttt{US-Me6}, \texttt{CA-LP1}, \texttt{US-ARM}, and \texttt{US-ICs}) under CC-BY-4.0 data-use terms~\cite{amf_calp1,amf_usme6,amf_usumb,amf_usarm,amf_usgle,amf_usics,amf_usnr1}. Deterministic evaluation masks (SHA-256 hash-verified tensors), chronological split definitions, run manifests, and the standalone read-only evaluation and plotting scripts accompany the repository.
+
+\appendices
+\section{Supplementary Mixed-Unit Metrics}
+For completeness and comparison with legacy mixed-unit tables, Table~\ref{tab:supp_mixed} lists macro-averaged raw RMSE, MAE, and unclamped raw $R^2$ for the Scenario S4 LOSO evaluation across all seven towers.
+
+\input{tables/tabA1_supplementary_mixed.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

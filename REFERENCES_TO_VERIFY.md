@@ -1,0 +1,11 @@
+# References Requiring Human Verification
+
+| Bib Key / Old Ref | Author / Venue Status | What Needs Verification |
+| :--- | :--- | :--- |
+| `qian2025howdeep` (Old `[19]`) | Confirmed: Linglong Qian, Hugh Logan Ellis, Tao Wang, Jun Wang, Robin Mitra, Richard Dobson, Zina M. Ibrahim (2025), *IEEE J. Biomed. Health Inform.*, Vol. 29(9), pp. 6814–6829, DOI `10.1109/JBHI.2025.3568778`. | Confirm issue pagination and author middle initials against publisher PDF. |
+| `poette2026benchmarking` (Old `[20]`) | Confirmed: Michael Poette, Sandrine Mouysset, Daniel Ruiz, Vincent Pey, Jean-Marc Alliot, Vincent Minville (2026), *Scientific Reports*, Vol. 16, Article 8116, DOI `10.1038/s41598-026-39035-z`. | Verify first names vs abbreviated initials (`M.` vs `Michael`) per target journal style. |
+| `wang2024cwgain` (Old `[26]`) | **DISCREPANCY FOUND:** Existing `refs.bib` lists `Wang, Yang and Xu, Xiaoyu and Hu, Ling and Fan, Jianping and Han, Min`; publisher/ScienceDirect metadata lists **Yunsheng Wang, Xinghan Xu, Lei Hu, Jianchao Fan, and Min Han**, *Knowledge-Based Systems*, Vol. 283, 111215 (2024), DOI `10.1016/j.knosys.2023.111215`. | **Update author given names in `refs.bib`** before camera-ready submission (preserved legacy entry per no-guess bibliography rule, flagged here). |
+| `zhu2022stable` (New) | Songyan Zhu, Robert Clement, Jon Paul McCalmont, Clare A. Davies, Timothy C. Hill (2022; online 2021), *Agric. For. Meteorol.*, Vol. 314, 108777, DOI `10.1016/j.agrformet.2021.108777`. | Confirm online 2021 vs print volume year 2022 citation preference. |
+| `tefera2026subdaily` (New) | Meron Lakew Tefera, Mario Pirastru, Giovanna Seddaiu, Hassan Awada (2026), *Agric. For. Meteorol.*, Vol. 389, 111438, DOI `10.1016/j.agrformet.2026.111438`. | Verify article number `111438` and exact issue publication date on ScienceDirect. |
+| `qian2024masking` (New) | Linglong Qian, Zina Ibrahim, Wenjie Du, Yiyuan Yang, Richard J. B. Dobson (2024), `arXiv:2405.17508`. | Check whether a peer-reviewed venue version superseded the arXiv preprint. |
+| AmeriFlux Tower DOIs (`Data Availability`) | **TODO:** Raw AmeriFlux BASE-BADM ZIPs used (`CA-LP1`, `US-Me6`, `US-UMB`, `US-ARM`, `US-GLE`, `US-ICs`, `US-NR1`). | Insert the exact AmeriFlux site DOIs and tower PI data citations in the Data Availability section. |
